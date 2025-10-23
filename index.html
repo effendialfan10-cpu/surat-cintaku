@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>💌 Surat Digital untuk Alena 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: url('https://drive.google.com/uc?export=view&id=1Xkq6Q7dodTEPtLz513jqo3HGV8gO-WRL') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    color: #ffcee3;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff80ab;
+  }
+
+  #message {
+    max-width: 600px;
+    font-size: 1.3em;
+    line-height: 1.6;
+    background: rgba(0,0,0,0.45);
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255,182,193,0.4);
+    min-height: 130px;
+    white-space: pre-wrap;
+  }
+
+  button {
+    margin-top: 30px;
+    padding: 12px 28px;
+    font-size: 1.1em;
+    background-color: #ff80ab;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255,105,180,0.6);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+  button:hover {
+    background-color: #f06292;
+    transform: scale(1.05);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 4s linear infinite;
+    color: #ffb6c1;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-650px) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  audio {
+    display: none;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Surat Digital untuk Alena 💖</h1>
+
+<div id="message">Klik tombol di bawah untuk mulai membaca...</div>
+
+<button id="next">💌 Buka Surat</button>
+
+<audio id="bg-music" loop>
+  <source src="https://docs.google.com/uc?export=download&id=1vPcb8VRuMtIfLqArAz4D8O7RvyH6TADz" type="audio/mp3" />
+  Browser kamu tidak mendukung audio.
+</audio>
+
+<script>
+const messages = [
+  "Hai... Alena 💫",
+  "Mungkin kamu sudah tahu, tapi aku gak pernah bosan bilang ini.",
+  "Kamu itu bukan cuma cantik, tapi bikin hari-hariku berwarna.",
+  "Setiap detik bersamamu, rasanya seperti mimpi yang jadi nyata.",
+  "Kamu tahu nggak? Senyummu itu senjata rahasiaku buat semangat tiap hari.",
+  "Aku gak janji sempurna, tapi aku janji selalu ada buat kamu.",
+  "Kalau kamu lagi sedih, aku siap jadi pelipur lara.",
+  "Dan kalau kamu lagi bahagia, aku mau jadi alasan senyum kamu.",
+  "Jadi... mau terus jadi kamu yang istimewa buat aku, nggak?",
+  "Makasih sudah mau dengerin kata-kataku yang sederhana ini 💖"
+];
+
+let i = 0;
+const messageDiv = document.getElementById("message");
+const nextButton = document.getElementById("next");
+const music = document.getElementById("bg-music");
+
+function typeWriter(text, idx=0) {
+  if (idx < text.length) {
+    messageDiv.innerHTML = text.substring(0, idx + 1).replace(/\n/g, "<br>");
+    setTimeout(() => typeWriter(text, idx + 1), 50);
+  }
+}
+
+nextButton.addEventListener("click", () => {
+  if (music.paused) music.play();
+
+  if (i < messages.length) {
+    messageDiv.innerHTML = "";
+    typeWriter(messages[i]);
+    i++;
+    nextButton.textContent = (i === messages.length) ? "💫 Tutup Surat" : "➡️ Lanjut";
+  } else {
+    messageDiv.innerHTML = "💗 Dari naizal yang gak bisa berhenti mikirin kamu 💗";
+    nextButton.style.display = "none";
+  }
+});
+
+// Animasi hati melayang
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.bottom = "0px";
+  heart.textContent = "💖";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
